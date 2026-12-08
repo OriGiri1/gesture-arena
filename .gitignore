@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+client/public/mediapipe/
+# Recorded hand data stays local unless you choose to share it.
+ml-pipeline/datasets/**/*.json
+.playwright-mcp/
+*.tsbuildinfo
+.env
+.env.*

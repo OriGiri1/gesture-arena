@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/noto-serif-jp";
+@import "@fontsource-variable/noto-sans-jp";
+
+/* Ink & Talisman: sumi ink on indigo paper, vermilion hanko, gold leaf. */
+@theme {
+  --color-sumi: #1b2233;
+  --color-sumi-deep: #131927;
+  --color-washi: #e9e2d0;
+  --color-hanko: #d4372c;
+  --color-rokusho: #3e8c84;
+  --color-kinpaku: #c8a04a;
+  --color-nezumi: #6e7a8a;
+
+  --color-fire: #e0592a;
+  --color-wind: #9dbf8e;
+  --color-lightning: #e8d06a;
+  --color-earth: #a77b4f;
+  --color-water: #4f86b8;
+
+  --font-display: "Noto Serif JP Variable", "Noto Serif JP", serif;
+  --font-sans: "Inter Variable", "Inter", "Noto Sans JP Variable", "Noto Sans JP", system-ui, sans-serif;
+
+  --ease-stamp: cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-sumi);
+    color: var(--color-washi);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    /* Paper grain: a cheap SVG turbulence tile instead of an image request. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.91 0 0 0 0 0.89 0 0 0 0 0.82 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :focus-visible,
+  [data-gesture-hover] {
+    outline: 2px solid var(--color-kinpaku);
+    outline-offset: 3px;
+  }
+}
+
+/* The signature element: a seal stamp slamming onto the strip. */
+@keyframes stamp-in {
+  0% { transform: scale(1.8) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(0.94) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.stamp-in {
+  animation: stamp-in 220ms var(--ease-stamp) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in { animation: none; }
+}

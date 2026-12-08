@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+.venv
+.git
+.github
+.playwright-mcp
+client/public/mediapipe
+ml-pipeline
+docs

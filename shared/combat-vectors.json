@@ -1,0 +1,1301 @@
+{
+  "about": "Scripted fights with hand-computed outcomes. Run by client/src/game/sim/combat.test.ts and server/test_combat.py. Times in ms. Arena 1600 px; fighters spawn 1200 px apart at x = 200 and x = 1400. Actions: cast, hold, move (-1|0|1, relative: +1 toward the opponent), dash (-1|1), jump. Optional per vector: styles {slot: style id}, scrolls {slot: [scroll ids]}.",
+  "vectors": [
+    {
+      "name": "needle hits for 6",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "needle"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1000,
+          "p2": {
+            "hp": 94
+          }
+        }
+      ]
+    },
+    {
+      "name": "guard blocks 80% of palm burst",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "hold": "guard",
+          "active": true
+        },
+        {
+          "t": 500,
+          "slot": "p1",
+          "cast": "palm_burst"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 2000,
+          "p2": {
+            "hp": 98
+          }
+        }
+      ]
+    },
+    {
+      "name": "perfect parry reflects palm burst back",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "palm_burst"
+        },
+        {
+          "t": 1250,
+          "slot": "p2",
+          "hold": "guard",
+          "active": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 3000,
+          "p1": {
+            "hp": 90
+          },
+          "p2": {
+            "hp": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "needle pierces guard for 1.5x",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "hold": "guard",
+          "active": true
+        },
+        {
+          "t": 500,
+          "slot": "p1",
+          "cast": "needle"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p2": {
+            "hp": 91
+          }
+        }
+      ]
+    },
+    {
+      "name": "palm burst outweighs needle mid-air and keeps going",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "palm_burst"
+        },
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "needle"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p1": {
+            "hp": 100
+          },
+          "p2": {
+            "hp": 90
+          }
+        }
+      ]
+    },
+    {
+      "name": "equal weights cancel",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "needle"
+        },
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "needle"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1000,
+          "p1": {
+            "hp": 100
+          },
+          "p2": {
+            "hp": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "nature advantage beats weight: arc dart through stone fist, +25% on an earth user",
+      "natures": {
+        "p1": [
+          "earth",
+          "fire"
+        ],
+        "p2": [
+          "lightning",
+          "wind"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "stone_fist"
+        },
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "arc_dart"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1000,
+          "p1": {
+            "hp": 90
+          },
+          "p2": {
+            "hp": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "cyclone wall destroys a projectile",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "cyclone_wall"
+        },
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "palm_burst"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p2": {
+            "hp": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "quake ignores guard",
+      "natures": {
+        "p1": [
+          "earth",
+          "fire"
+        ],
+        "p2": [
+          "wind",
+          "lightning"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "hold": "guard",
+          "active": true
+        },
+        {
+          "t": 500,
+          "slot": "p1",
+          "cast": "quake"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 2000,
+          "p2": {
+            "hp": 86
+          }
+        }
+      ]
+    },
+    {
+      "name": "bedrock wall absorbs 24 then breaks (fire beats wind: lance does 27.5, 3.5 gets through)",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "earth",
+          "wind"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "bedrock_wall"
+        },
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "cinder_lance"
+        },
+        {
+          "t": 2000,
+          "slot": "p1",
+          "cast": "palm_burst"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1000,
+          "p2": {
+            "hp": 96.5
+          }
+        },
+        {
+          "t": 3500,
+          "p2": {
+            "hp": 86.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "binding script silences, breaks gather chakra, blocks the next cast",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "hold": "charge",
+          "active": true
+        },
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "binding_script"
+        },
+        {
+          "t": 2000,
+          "slot": "p2",
+          "cast": "needle"
+        }
+      ],
+      "rejects": {
+        "2": "silenced"
+      },
+      "checkpoints": [
+        {
+          "t": 2100,
+          "p2": {
+            "hp": 100,
+            "holds": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "husk step backflips and dodges an ultimate",
+      "natures": {
+        "p1": [
+          "earth",
+          "fire"
+        ],
+        "p2": [
+          "wind",
+          "lightning"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "mountains_verdict"
+        },
+        {
+          "t": 2850,
+          "slot": "p2",
+          "cast": "husk_step"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 3500,
+          "p1": {
+            "chakra": 21
+          },
+          "p2": {
+            "hp": 100,
+            "x": 1560
+          }
+        }
+      ]
+    },
+    {
+      "name": "gathering chakra takes 1.25x damage",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "hold": "charge",
+          "active": true
+        },
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "needle"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1000,
+          "p2": {
+            "hp": 92.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "static field delays the target's launch by 200 ms",
+      "natures": {
+        "p1": [
+          "lightning",
+          "wind"
+        ],
+        "p2": [
+          "fire",
+          "water"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "static_field"
+        },
+        {
+          "t": 100,
+          "slot": "p2",
+          "cast": "needle"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1000,
+          "p1": {
+            "hp": 100
+          }
+        },
+        {
+          "t": 1100,
+          "p1": {
+            "hp": 94
+          }
+        }
+      ]
+    },
+    {
+      "name": "chakra pays for casts and regenerates 6/s",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "palm_burst"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1000,
+          "p1": {
+            "chakra": 91
+          }
+        }
+      ]
+    },
+    {
+      "name": "ash veil blocks fully and burns the attacker",
+      "natures": {
+        "p1": [
+          "wind",
+          "earth"
+        ],
+        "p2": [
+          "fire",
+          "water"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "ash_veil"
+        },
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "palm_burst"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p1": {
+            "hp": 92
+          },
+          "p2": {
+            "hp": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "mirror veil decoy absorbs exactly one projectile",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "mirror_veil"
+        },
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "needle"
+        },
+        {
+          "t": 700,
+          "slot": "p1",
+          "cast": "needle"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1600,
+          "p2": {
+            "hp": 94
+          }
+        }
+      ]
+    },
+    {
+      "name": "each ember volley hit is guarded separately",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "water",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "hold": "guard",
+          "active": true
+        },
+        {
+          "t": 500,
+          "slot": "p1",
+          "cast": "ember_volley"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 2000,
+          "p2": {
+            "hp": 97
+          }
+        }
+      ]
+    },
+    {
+      "name": "binding script in flight interrupts an ultimate wind-up",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "binding_script"
+        },
+        {
+          "t": 1200,
+          "slot": "p1",
+          "cast": "vermilion_phoenix"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 4000,
+          "p2": {
+            "hp": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "walking forward covers 260 px/s and stops when released",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "move": 1
+        },
+        {
+          "t": 1000,
+          "slot": "p1",
+          "move": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p1": {
+            "x": 460
+          }
+        }
+      ]
+    },
+    {
+      "name": "walking back is 200 px/s and the arena wall stops it",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "move": -1
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 500,
+          "p2": {
+            "x": 1500
+          }
+        },
+        {
+          "t": 2000,
+          "p2": {
+            "x": 1560
+          }
+        }
+      ]
+    },
+    {
+      "name": "fighters can't pass each other: minimum gap 160",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "move": 1
+        },
+        {
+          "t": 0,
+          "slot": "p2",
+          "move": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 4000,
+          "p1": {
+            "x": 720
+          },
+          "p2": {
+            "x": 880
+          }
+        }
+      ]
+    },
+    {
+      "name": "dashing into a needle passes through it on dash invulnerability",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "needle"
+        },
+        {
+          "t": 650,
+          "slot": "p1",
+          "dash": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p1": {
+            "hp": 100,
+            "x": 680
+          }
+        }
+      ]
+    },
+    {
+      "name": "jumping clears a quake",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "earth",
+          "wind"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "quake"
+        },
+        {
+          "t": 800,
+          "slot": "p1",
+          "jump": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p1": {
+            "hp": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "a quake without the jump lands (earth beats water: 17.5) and knocks back 150",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "earth",
+          "wind"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "cast": "quake"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p1": {
+            "hp": 82.5,
+            "x": 50
+          }
+        }
+      ]
+    },
+    {
+      "name": "backing off to the wall outranges palm burst (range 1300, gap 1360)",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "move": -1
+        },
+        {
+          "t": 1000,
+          "slot": "p1",
+          "cast": "palm_burst"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 3500,
+          "p2": {
+            "hp": 100,
+            "x": 1560
+          }
+        }
+      ]
+    },
+    {
+      "name": "point blank (< 400 px) deals x1.15",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "move": 1
+        },
+        {
+          "t": 3200,
+          "slot": "p1",
+          "move": 0
+        },
+        {
+          "t": 3200,
+          "slot": "p1",
+          "cast": "needle"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 3600,
+          "p1": {
+            "x": 1032
+          },
+          "p2": {
+            "hp": 93.1
+          }
+        }
+      ]
+    },
+    {
+      "name": "swift: a second jump in the air, not a third",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "styles": {
+        "p1": "swift"
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "jump": true
+        },
+        {
+          "t": 200,
+          "slot": "p1",
+          "jump": true
+        },
+        {
+          "t": 300,
+          "slot": "p1",
+          "jump": true
+        }
+      ],
+      "rejects": {
+        "2": "airborne"
+      },
+      "checkpoints": [
+        {
+          "t": 400,
+          "p1": {
+            "hp": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "without swift a second jump in the air is refused",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "jump": true
+        },
+        {
+          "t": 200,
+          "slot": "p1",
+          "jump": true
+        }
+      ],
+      "rejects": {
+        "1": "airborne"
+      },
+      "checkpoints": [
+        {
+          "t": 400,
+          "p1": {
+            "hp": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "body flicker blinks 400 px forward",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "styles": {
+        "p1": "swift"
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "body_flicker"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 100,
+          "p1": {
+            "x": 600,
+            "chakra": 85.6
+          }
+        }
+      ]
+    },
+    {
+      "name": "rooted: a heavy hit can't knock you back",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "styles": {
+        "p2": "rooted"
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "palm_burst"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p2": {
+            "hp": 90,
+            "x": 1400
+          }
+        }
+      ]
+    },
+    {
+      "name": "rooted dash: armor halves a needle instead of dodging it",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "styles": {
+        "p2": "rooted"
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "needle"
+        },
+        {
+          "t": 650,
+          "slot": "p2",
+          "dash": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p2": {
+            "hp": 97,
+            "x": 920
+          }
+        }
+      ]
+    },
+    {
+      "name": "phantom dash: the afterimage takes the next projectile, not the one after",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "styles": {
+        "p2": "phantom"
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "dash": -1
+        },
+        {
+          "t": 200,
+          "slot": "p1",
+          "cast": "needle"
+        },
+        {
+          "t": 1000,
+          "slot": "p1",
+          "cast": "needle"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1300,
+          "p2": {
+            "hp": 100,
+            "x": 1560
+          }
+        },
+        {
+          "t": 2600,
+          "p2": {
+            "hp": 94
+          }
+        }
+      ]
+    },
+    {
+      "name": "substitution: a log takes the hit and you reappear 300 px back",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "styles": {
+        "p2": "phantom"
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "needle"
+        },
+        {
+          "t": 600,
+          "slot": "p2",
+          "cast": "substitution"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1000,
+          "p2": {
+            "hp": 100,
+            "x": 1560
+          }
+        }
+      ]
+    },
+    {
+      "name": "anchor stance: rooted in place, +20% damage dealt",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "styles": {
+        "p1": "rooted"
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "anchor_stance"
+        },
+        {
+          "t": 0,
+          "slot": "p1",
+          "move": 1
+        },
+        {
+          "t": 0,
+          "slot": "p1",
+          "cast": "palm_burst"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 1500,
+          "p1": {
+            "x": 200
+          },
+          "p2": {
+            "hp": 88
+          }
+        }
+      ]
+    },
+    {
+      "name": "long reach scroll: palm burst reaches a target backed against the wall",
+      "natures": {
+        "p1": [
+          "fire",
+          "water"
+        ],
+        "p2": [
+          "wind",
+          "earth"
+        ]
+      },
+      "scrolls": {
+        "p1": [
+          "long_reach"
+        ]
+      },
+      "actions": [
+        {
+          "t": 0,
+          "slot": "p2",
+          "move": -1
+        },
+        {
+          "t": 1000,
+          "slot": "p1",
+          "cast": "palm_burst"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 3000,
+          "p2": {
+            "hp": 90
+          }
+        }
+      ]
+    }
+  ]
+}

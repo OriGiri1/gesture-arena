@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "lane": { "distancePx": 1200 },
+  "arena": {
+    "widthPx": 1600,
+    "wallMarginPx": 40,
+    "minGapPx": 160,
+    "walkForwardPxS": 260,
+    "walkBackPxS": 200,
+    "dashPx": 480,
+    "dashMs": 180,
+    "dashInvulnMs": 120,
+    "dashCooldownMs": 1200,
+    "jumpMs": 450,
+    "jumpApexPx": 140,
+    "pointBlankPx": 400,
+    "pointBlankMultiplier": 1.15,
+    "knockbackPerWeightPx": 50,
+    "knockbackMinWeight": 2,
+    "tailwindWalkMultiplier": 1.25,
+    "staticWalkMultiplier": 0.7,
+    "wallOffsetPx": 90
+  },
+  "resources": { "hp": 100, "chakra": 100, "chakraRegenPerS": 6 },
+  "lock": {
+    "minConfidence": 0.85,
+    "frames": 4,
+    "maxDroppedFrames": 1,
+    "detectHz": 30,
+    "interSealGapMs": 2000,
+    "minServerSealGapMs": 100
+  },
+  "natureAdvantageMultiplier": 1.25,
+  "styles": [
+    { "id": "swift", "name": "Swift", "kanji": "疾", "blurb": "Quick feet and a second jump in the air.", "dash": "invulnerable", "mods": { "walk": 1.2, "jumps": 1 } },
+    { "id": "rooted", "name": "Rooted", "kanji": "岩", "blurb": "Slow, but nothing knocks you back, and your dash shrugs off half of a hit instead of dodging.", "dash": "armor", "mods": { "walk": 0.85, "knockback": 0 } },
+    { "id": "phantom", "name": "Phantom", "kanji": "影", "blurb": "Your dash leaves an afterimage that takes the next projectile for you.", "dash": "afterimage", "mods": {} }
+  ],
+  "scrolls": [
+    { "id": "fleet_feet", "name": "Fleet Feet", "kanji": "駆", "text": "Walk 15% faster.", "mods": { "walk": 1.15 } },
+    { "id": "air_step", "name": "Air Step", "kanji": "跳", "text": "One more jump in the air.", "mods": { "jumps": 1 } },
+    { "id": "shadow_dash", "name": "Shadow Dash", "kanji": "影", "text": "Dash invulnerability lasts 60 ms longer.", "mods": { "dashInvulnMs": 60 } },
+    { "id": "long_reach", "name": "Long Reach", "kanji": "遠", "text": "Your shots fly 20% further before they fade.", "mods": { "range": 1.2 } },
+    { "id": "quick_weave", "name": "Quick Weave", "kanji": "織", "text": "Half a second more between seals.", "mods": { "gapMs": 500 } },
+    { "id": "iron_stance", "name": "Iron Stance", "kanji": "鉄", "text": "Knocked back half as far.", "mods": { "knockback": 0.5 } },
+    { "id": "second_wind", "name": "Second Wind", "kanji": "息", "text": "Chakra regenerates 2 per second faster.", "mods": { "regenPerS": 2 } }
+  ],
+  "interactionPriority": ["invulnerable", "barrier", "midair", "guard"],
+  "seals": [
+    { "id": "rat", "name": "Rat", "kanji": "子", "hands": 1, "kind": "basic", "pose": "Index finger only, pointing up" },
+    { "id": "ox", "name": "Ox", "kanji": "丑", "hands": 1, "kind": "weave", "pose": "Horns: index and pinky extended" },
+    { "id": "tiger", "name": "Tiger", "kanji": "寅", "hands": 1, "kind": "weave", "pose": "Index and middle extended, pressed together" },
+    { "id": "hare", "name": "Hare", "kanji": "卯", "hands": 1, "kind": "weave", "pose": "Index and middle extended, spread in a V" },
+    { "id": "dragon", "name": "Dragon", "kanji": "辰", "hands": 2, "kind": "weave", "pose": "Jaws: wrists touching, one hand's fingers up, the other's down, half-curled" },
+    { "id": "snake", "name": "Snake", "kanji": "巳", "hands": 2, "kind": "weave", "pose": "Twin fangs: both hands show only the index finger, pointing up, side by side and not touching" },
+    { "id": "horse", "name": "Horse", "kanji": "午", "hands": 2, "kind": "weave", "pose": "Triangle: thumb tips and index tips touching" },
+    { "id": "ram", "name": "Ram", "kanji": "未", "hands": 1, "kind": "weave", "pose": "OK sign: thumb-index circle, other three extended" },
+    { "id": "monkey", "name": "Monkey", "kanji": "申", "hands": 1, "kind": "basic", "pose": "Shaka: thumb and pinky stretched out, the other three fingers curled into the palm" },
+    { "id": "bird", "name": "Bird", "kanji": "酉", "hands": 2, "kind": "basic", "pose": "Wings: wrists crossed in an X, palms open" },
+    { "id": "dog", "name": "Dog", "kanji": "戌", "hands": 1, "kind": "basic", "pose": "Closed fist" },
+    { "id": "boar", "name": "Boar", "kanji": "亥", "hands": 2, "kind": "weave", "pose": "Two fists stacked vertically, touching" }
+  ],
+  "natures": [
+    { "id": "fire", "name": "Fire", "kanji": "火", "color": "#E0592A", "beats": "wind" },
+    { "id": "wind", "name": "Wind", "kanji": "風", "color": "#9DBF8E", "beats": "lightning" },
+    { "id": "lightning", "name": "Lightning", "kanji": "雷", "color": "#E8D06A", "beats": "earth" },
+    { "id": "earth", "name": "Earth", "kanji": "土", "color": "#A77B4F", "beats": "water" },
+    { "id": "water", "name": "Water", "kanji": "水", "color": "#4F86B8", "beats": "fire" }
+  ],
+  "techniques": [
+    { "id": "needle", "vfx": "needle", "name": "Needle", "set": "basic", "seals": ["rat"], "chakra": 10, "cooldownMs": 600, "delivery": "projectile", "range": 1450, "damage": 6, "speed": 1600, "weight": 1, "guardPierceMultiplier": 1.5 },
+    { "id": "palm_burst", "vfx": "ring", "name": "Palm Burst", "set": "basic", "seals": ["monkey"], "chakra": 15, "cooldownMs": 1000, "delivery": "projectile", "range": 1300, "damage": 10, "speed": 900, "weight": 2 },
+    { "id": "wing_guard", "name": "Wing Guard", "set": "basic", "seals": ["bird"], "chakra": 8, "cooldownMs": 2000, "delivery": "hold", "hold": { "chakraPerS": -8, "blockRatio": 0.8, "parryWindowMs": 150, "damageTakenMultiplier": 1 } },
+    { "id": "gather_chakra", "name": "Gather Chakra", "set": "basic", "seals": ["dog"], "chakra": 0, "cooldownMs": 0, "delivery": "hold", "hold": { "chakraPerS": 30, "blockRatio": 0, "parryWindowMs": 0, "damageTakenMultiplier": 1.25 } },
+
+    { "id": "husk_step", "name": "Husk Step", "set": "universal", "seals": ["ram", "boar"], "chakra": 20, "cooldownMs": 6000, "delivery": "self", "effect": { "type": "invulnerable", "durationMs": 500, "movePx": -250 } },
+    { "id": "mirror_veil", "name": "Mirror Veil", "set": "universal", "seals": ["hare", "ram", "snake"], "chakra": 30, "cooldownMs": 10000, "delivery": "self", "effect": { "type": "decoy", "durationMs": 4000, "amount": 1 } },
+    { "id": "binding_script", "vfx": "needle", "name": "Binding Script", "set": "universal", "seals": ["snake", "ram", "rat"], "chakra": 30, "cooldownMs": 8000, "delivery": "projectile", "damage": 0, "speed": 700, "weight": 1, "effect": { "type": "silence", "durationMs": 1500 }, "interruptsWindup": true },
+
+    { "id": "ember_volley", "vfx": "flame", "name": "Ember Volley", "set": "fire", "seals": ["tiger", "monkey"], "chakra": 25, "cooldownMs": 2500, "delivery": "projectile", "damage": 5, "hits": 3, "hitIntervalMs": 80, "speed": 1000, "weight": 1 },
+    { "id": "cinder_lance", "vfx": "lance", "name": "Cinder Lance", "set": "fire", "seals": ["snake", "tiger", "rat"], "chakra": 45, "cooldownMs": 6000, "delivery": "projectile", "damage": 22, "speed": 1800, "weight": 2, "guardPierceMultiplier": 1.0, "ignoresGuard": true },
+    { "id": "ash_veil", "name": "Ash Veil", "set": "fire", "seals": ["horse", "tiger", "bird"], "chakra": 35, "cooldownMs": 10000, "delivery": "self", "effect": { "type": "full_block_burn", "durationMs": 1500, "amount": 8 } },
+    { "id": "vermilion_phoenix", "vfx": "flame", "name": "Vermilion Phoenix", "set": "fire", "ultimate": true, "seals": ["snake", "ram", "monkey", "boar", "tiger"], "chakra": 100, "cooldownMs": 25000, "delivery": "projectile", "damage": 45, "speed": 1100, "weight": 4, "telegraphMs": 600 },
+
+    { "id": "gale_slice", "vfx": "crescent", "name": "Gale Slice", "set": "wind", "seals": ["hare", "rat"], "chakra": 15, "cooldownMs": 1500, "delivery": "projectile", "damage": 14, "speed": 2000, "weight": 2 },
+    { "id": "tailwind", "name": "Tailwind", "set": "wind", "seals": ["ox", "hare", "bird"], "chakra": 20, "cooldownMs": 12000, "delivery": "self", "effect": { "type": "tailwind", "durationMs": 7000, "amount": 0.5 } },
+    { "id": "cyclone_wall", "name": "Cyclone Wall", "set": "wind", "seals": ["horse", "hare", "ox"], "chakra": 25, "cooldownMs": 7000, "delivery": "self", "effect": { "type": "wall_destroy", "durationMs": 2500 } },
+    { "id": "thousand_blade_squall", "vfx": "crescent", "name": "Thousand-Blade Squall", "set": "wind", "ultimate": true, "seals": ["ox", "hare", "snake", "dragon", "rat"], "chakra": 100, "cooldownMs": 25000, "delivery": "projectile", "damage": 4, "hits": 12, "hitIntervalMs": 60, "speed": 1600, "weight": 1, "telegraphMs": 600 },
+
+    { "id": "arc_dart", "vfx": "bolt", "name": "Arc Dart", "set": "lightning", "seals": ["ox", "rat"], "chakra": 15, "cooldownMs": 2000, "delivery": "projectile", "damage": 8, "speed": 1700, "weight": 2, "effect": { "type": "flinch", "durationMs": 300 } },
+    { "id": "chain_current", "vfx": "bolt", "name": "Chain Current", "set": "lightning", "seals": ["ox", "monkey", "hare"], "chakra": 35, "cooldownMs": 6000, "delivery": "beam", "range": 1250, "damage": 18, "telegraphMs": 250 },
+    { "id": "static_field", "name": "Static Field", "set": "lightning", "seals": ["dragon", "ox"], "chakra": 25, "cooldownMs": 10000, "delivery": "debuff", "effect": { "type": "static", "durationMs": 3000, "amount": 200 } },
+    { "id": "heavens_lattice", "vfx": "bolt", "name": "Heaven's Lattice", "set": "lightning", "ultimate": true, "seals": ["ox", "dragon", "hare", "monkey", "rat"], "chakra": 100, "cooldownMs": 25000, "delivery": "beam", "damage": 40, "telegraphMs": 600, "effect": { "type": "stun", "durationMs": 1000 } },
+
+    { "id": "stone_fist", "vfx": "rock", "name": "Stone Fist", "set": "earth", "seals": ["boar", "monkey"], "chakra": 30, "cooldownMs": 3000, "delivery": "projectile", "range": 1250, "damage": 12, "speed": 700, "weight": 3 },
+    { "id": "bedrock_wall", "name": "Bedrock Wall", "set": "earth", "seals": ["boar", "dragon"], "chakra": 30, "cooldownMs": 10000, "delivery": "self", "effect": { "type": "wall_absorb", "durationMs": 4000, "amount": 24 } },
+    { "id": "quake", "vfx": "spikes", "name": "Quake", "set": "earth", "seals": ["boar", "ox", "dog"], "chakra": 35, "cooldownMs": 8000, "delivery": "ground", "damage": 14, "speed": 1200, "weight": 3, "ignoresGuard": true },
+    { "id": "mountains_verdict", "vfx": "rock", "name": "Mountain's Verdict", "set": "earth", "ultimate": true, "seals": ["boar", "snake", "dragon", "ox", "horse"], "chakra": 100, "cooldownMs": 25000, "delivery": "projectile", "damage": 50, "speed": 500, "weight": 4, "telegraphMs": 600, "ignoresBarrier": true, "ignoresGuard": true },
+
+    { "id": "tide_shot", "vfx": "water", "name": "Tide Shot", "set": "water", "seals": ["snake", "monkey"], "chakra": 20, "cooldownMs": 2000, "delivery": "projectile", "damage": 9, "speed": 1100, "weight": 2, "effect": { "type": "drain", "amount": 10 } },
+    { "id": "mist_shroud", "name": "Mist Shroud", "set": "water", "seals": ["horse", "snake", "ram"], "chakra": 30, "cooldownMs": 12000, "delivery": "self", "effect": { "type": "mist", "durationMs": 4000 } },
+    { "id": "healing_spring", "name": "Healing Spring", "set": "water", "seals": ["ram", "snake", "bird"], "chakra": 40, "cooldownMs": 15000, "delivery": "self", "effect": { "type": "heal", "durationMs": 3000, "amount": 15 } },
+    { "id": "abyssal_torrent", "vfx": "water", "name": "Abyssal Torrent", "set": "water", "ultimate": true, "seals": ["snake", "horse", "dragon", "ram", "boar"], "chakra": 100, "cooldownMs": 25000, "delivery": "beam", "damage": 38, "telegraphMs": 600, "effect": { "type": "drain", "amount": 30 } },
+    { "id": "body_flicker", "name": "Body Flicker", "set": "swift", "seals": ["tiger", "dog"], "chakra": 15, "cooldownMs": 5000, "delivery": "self", "effect": { "type": "blink", "movePx": 400 } },
+    { "id": "anchor_stance", "name": "Anchor Stance", "set": "rooted", "seals": ["boar", "dog"], "chakra": 20, "cooldownMs": 9000, "delivery": "self", "effect": { "type": "anchor", "durationMs": 2000, "amount": 1.2 } },
+    { "id": "substitution", "name": "Substitution", "set": "phantom", "seals": ["ram", "dog"], "chakra": 20, "cooldownMs": 8000, "delivery": "self", "effect": { "type": "substitute", "durationMs": 500, "amount": 300 } }
+  ]
+}
