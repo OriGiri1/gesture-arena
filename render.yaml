@@ -1,0 +1,8 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: gesture-arena
+    runtime: docker            # builds ./Dockerfile: the client and the match server in one container
+    plan: free                 # spins down after 15 min idle (~1 min to wake); a paid plan stays up
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass   # redeploy on push to main only after the CI checks pass
